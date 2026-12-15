@@ -3,7 +3,7 @@ name: Build and Deploy NodeJS App on AWS
 on:
   push:
     branches:
-      - main
+      - mainnnn
 
 env:
   AWS_REGION: ap-southeast-2
