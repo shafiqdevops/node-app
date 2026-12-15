@@ -5,6 +5,7 @@ This is a Node JS app by DigitalOcean to build and run a Node JS appliation on a
 So we are containerizing the application and pushing it to ECR and deploying it on AWS App Runner or ECS. We're going to cover both manual and automatic deployments.
 
 # Requirements
+with nadeem
 
 ## AWS CLI
 #hello guy
