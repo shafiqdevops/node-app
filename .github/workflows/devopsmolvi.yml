@@ -1,21 +1,25 @@
-name: Build and Deploy NodeJS App on AWS
+name: Build and Deploy NodeJS App to AWS ECS
 
 on:
   push:
     branches:
-      - mainnnn
+      - main
 
 env:
   AWS_REGION: ap-southeast-2
   ECR_REGISTRY: 303316376645.dkr.ecr.ap-southeast-2.amazonaws.com
   ECR_REPOSITORY: node-app
+  ECS_CLUSTER: elastic-butterfly-27gmzc
+  ECS_SERVICE: elegant-server-gbuf4n-service-g1cnqy5j
+  ECS_TASK_DEFINITION: ecs-task-def.json
+  CONTAINER_NAME: node-web-app
 
 jobs:
-  Build-App:
+  Build-and-Deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout Code
         uses: actions/checkout@v4
 
       - name: Configure AWS Credentials
@@ -29,10 +33,26 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      - name: Build the Docker Image
+      - name: Build Docker Image
         run: |
-          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:latest .
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:${{ github.sha }} .
 
-      - name: Push the Image to AWS ECR
+      - name: Push Docker Image to ECR
         run: |
-          docker push $ECR_REGISTRY/$ECR_REPOSITORY:latest
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:${{ github.sha }}
+
+      - name: Render ECS Task Definition
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: ${{ env.ECS_TASK_DEFINITION }}
+          container-name: ${{ env.CONTAINER_NAME }}
+          image: ${{ env.ECR_REGISTRY }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+
+      - name: Deploy to Amazon ECS
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: ${{ env.ECS_SERVICE }}
+          cluster: ${{ env.ECS_CLUSTER }}
+          wait-for-service-stability: true
