@@ -7,7 +7,7 @@ So we are containerizing the application and pushing it to ECR and deploying it 
 # Requirements
 
 ## AWS CLI
-
+#hello guy
 We can install AWS CLI on Linux with the help of the following commands:
 
 `curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"`
