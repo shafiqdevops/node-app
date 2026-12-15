@@ -1,11 +1,11 @@
 {
-  "family": "node-app-tasks",
+  "family": "elegant-server-gbuf4n",
   "networkMode": "awsvpc",
   "executionRoleArn": "arn:aws:iam::550670296225:role/ecsTaskExecutionRole",
   "containerDefinitions": [
     {
       "name": "node-web-app",
-      "image": "550670296225.dkr.ecr.ap-southeast-2.amazonaws.com/pseb-images:latest",
+      "image": "303316376645.dkr.ecr.ap-southeast-2.amazonaws.com/node-app",
       "essential": true,
       "portMappings": [
         {
