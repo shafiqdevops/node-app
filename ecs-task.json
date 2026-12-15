@@ -1,7 +1,7 @@
 {
   "family": "elegant-server-gbuf4n",
   "networkMode": "awsvpc",
-  "executionRoleArn": "arn:aws:iam::303316376645:role/service-role/ecsTaskExecutionRole"
+  "executionRoleArn": "arn:aws:iam::303316376645:role/service-role/ecsTaskExecutionRole",
   "containerDefinitions": [
     {
       "name": "node-web-app",
